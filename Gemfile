@@ -25,10 +25,6 @@ group :development, :test do
   gem "decidim-initiatives", DECIDIM_VERSION
 
   gem "rubocop-rails", "~> 2.25"
-
-  # Fix issue with simplecov-cobertura
-  # See: https://github.com/jessebs/simplecov-cobertura/pull/44
-  gem "rexml", "3.4.1"
 end
 
 group :development do
