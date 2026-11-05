@@ -9,7 +9,7 @@ module Decidim
         Decidim::Organization.find_each do |organization|
           next unless organization.delete_inactive_users?
 
-          send_warning(Decidim::User.unscoped.where(organization: organization)
+          send_warning(Decidim::User.unscoped.where(organization:)
                                     .not_deleted
                                     .where.not(email: "")
                                     .where(current_sign_in_at: ...email_inactive_before_date(organization)))
