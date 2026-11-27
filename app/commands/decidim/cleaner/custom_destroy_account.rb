@@ -33,15 +33,24 @@ module Decidim
       end
 
       def destroy_user_badges
+        # User scopes to organization
+        # rubocop:disable Decidim/OrganizationScopedFinder
         Decidim::Gamification::BadgeScore.where(user: @user).find_each(&:destroy)
+        # rubocop:enable Decidim/OrganizationScopedFinder
       end
 
       def destroy_user_reports
+        # User scopes to organization
+        # rubocop:disable Decidim/OrganizationScopedFinder
         Decidim::UserModeration.where(user: @user).find_each(&:destroy)
+        # rubocop:enable Decidim/OrganizationScopedFinder
       end
 
       def destroy_user_likes
+        # User scopes to organization
+        # rubocop:disable Decidim/OrganizationScopedFinder
         Decidim::Like.where(author: @user).find_each(&:destroy)
+        # rubocop:enable Decidim/OrganizationScopedFinder
       end
 
       def destroy_user_identities
@@ -73,12 +82,18 @@ module Decidim
       end
 
       def destroy_follows
+        # Users scope to organization
+        # rubocop:disable Decidim/OrganizationScopedFinder
         Decidim::Follow.where(followable: @user).find_each(&:destroy)
         Decidim::Follow.where(user: @user).find_each(&:destroy)
+        # rubocop:enable Decidim/OrganizationScopedFinder
       end
 
       def destroy_member
+        # User scopes to organization
+        # rubocop:disable Decidim/OrganizationScopedFinder
         Decidim::ParticipatorySpace::Member.where(user: @user).find_each(&:destroy)
+        # rubocop:enable Decidim/OrganizationScopedFinder
       end
 
       def delegate_destroy_to_participatory_spaces
