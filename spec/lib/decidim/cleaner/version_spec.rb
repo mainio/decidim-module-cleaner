@@ -7,7 +7,7 @@ module Decidim
     subject { described_class }
 
     it "has version" do
-      expect(subject.version).to eq("8.0.0")
+      expect(subject.version).to eq("0.32.0")
     end
 
     it "has decidim version compatibility" do
